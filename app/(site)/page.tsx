@@ -58,8 +58,8 @@ export default async function Home() {
         </div>
 
         <h1>
-          Spaces with<br />
-          <em>purpose & feeling.</em>
+          Welcome to My<br />
+          <em>Portfolio.</em>
         </h1>
 
         <div className="hero-bottom">
