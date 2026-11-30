@@ -52,11 +52,12 @@ export const projectsQuery = `*[_type == "project"] | order(sortOrder asc, _crea
   description
 }`;
 
-export const carouselProjectsQuery = `*[_type == "project" && showInCarousel == true] | order(sortOrder asc, _createdAt desc) {
+export const carouselProjectsQuery = `*[_type == "project" && showInCarousel != false] | order(featured desc, sortOrder asc, _createdAt desc) {
   _id,
   title,
   "slug": slug.current,
   category,
+  summary,
   featured,
   showInCarousel,
   coverImage {
@@ -70,7 +71,7 @@ export const carouselProjectsQuery = `*[_type == "project" && showInCarousel == 
   }
 }`;
 
-export const galleryProjectsQuery = `*[_type == "project" && showInProjects == true] | order(sortOrder asc, _createdAt desc) {
+export const galleryProjectsQuery = `*[_type == "project" && showInProjects != false] | order(featured desc, sortOrder asc, _createdAt desc) {
   _id,
   title,
   "slug": slug.current,
