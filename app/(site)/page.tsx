@@ -32,8 +32,7 @@ export default async function Home() {
     try {
       const allProjects: Project[] = await client.fetch(projectsQuery);
 
-      // Put featured projects first, then fill the remaining
-      // positions with other published projects.
+      // Display all published projects, with featured projects first.
       const featuredProjects = allProjects.filter(
         (project) => project.featured,
       );
@@ -42,7 +41,7 @@ export default async function Home() {
         (project) => !project.featured,
       );
 
-      projects = [...featuredProjects, ...otherProjects].slice(0, 3);
+      projects = [...featuredProjects, ...otherProjects];
     } catch (error) {
       console.error('Unable to load Sanity projects:', error);
       projects = [];
