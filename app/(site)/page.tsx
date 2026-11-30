@@ -63,7 +63,7 @@ export default async function Home() {
           <p>
             I’m M. Haniffa, an Interior Designer and Architectural 3D Visualizer
             with professional experience in Sri Lanka and Saudi Arabia.
-            Since beginning my career in 2023, I’ve worked across interior design,
+            Since beginning my career in 2021, I’ve worked across interior design,
             commercial spaces, exhibition stands, event booths and architectural
             visualization. My skills combine creative concept development,
             technical drawings, 3D modelling, material and lighting development,
