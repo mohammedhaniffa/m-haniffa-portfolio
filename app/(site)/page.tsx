@@ -5,7 +5,8 @@ import CoverflowCarousel from '@/components/CoverflowCarousel';
 import {
   client,
   sanityConfigured,
-  projectsQuery,
+  carouselProjectsQuery,
+  galleryProjectsQuery,
 } from '@/lib/sanity';
 import type {Project} from '@/lib/types';
 
@@ -26,25 +27,22 @@ const software = [
 ];
 
 export default async function Home() {
-  let projects: Project[] = [];
+  let carouselProjects: Project[] = [];
+  let galleryProjects: Project[] = [];
 
   if (sanityConfigured) {
     try {
-      const allProjects: Project[] = await client.fetch(projectsQuery);
+      const [carouselResults, galleryResults] = await Promise.all([
+        client.fetch(carouselProjectsQuery),
+        client.fetch(galleryProjectsQuery),
+      ]);
 
-      // Display all published projects, with featured projects first.
-      const featuredProjects = allProjects.filter(
-        (project) => project.featured,
-      );
-
-      const otherProjects = allProjects.filter(
-        (project) => !project.featured,
-      );
-
-      projects = [...featuredProjects, ...otherProjects];
+      carouselProjects = carouselResults;
+      galleryProjects = galleryResults;
     } catch (error) {
       console.error('Unable to load Sanity projects:', error);
-      projects = [];
+      carouselProjects = [];
+      galleryProjects = [];
     }
   }
 
@@ -77,7 +75,7 @@ export default async function Home() {
           </a>
         </div>
 
-        <CoverflowCarousel projects={projects} />
+        <CoverflowCarousel projects={carouselProjects} />
       </section>
 
       <section className="section wrap" id="work">
@@ -104,15 +102,16 @@ export default async function Home() {
               </a>
             </div>
           </div>
-        ) : projects.length ? (
+        ) : galleryProjects.length ? (
           <div className="project-grid">
-            {projects.map((project) => (
+            {galleryProjects.map((project) => (
               <ProjectCard key={project._id} project={project} />
             ))}
           </div>
         ) : (
           <div className="empty-state">
-            No projects published yet. Add your first project in the{' '}
+            No projects selected for this gallery yet. Update your project
+            display settings in the{' '}
             <a href="/studio">project manager</a>.
           </div>
         )}
